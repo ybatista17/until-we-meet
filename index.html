@@ -217,6 +217,49 @@
     text-wrap:balance;
     opacity:0;
   }
+  /* the 2026 wrap, hidden behind a click */
+  .wrap-toggle{
+    display:inline-block;
+    margin-top:30px;
+    background:none;border:0;
+    font-family:"Inter",system-ui,sans-serif;
+    font-size:clamp(.5rem,2.1vw,.62rem);
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:var(--muted);
+    cursor:pointer;
+    padding:0 0 5px;
+    border-bottom:1px solid rgba(244,239,231,.22);
+    opacity:0;
+    transition:color .35s ease,border-color .35s ease;
+  }
+  .wrap-toggle:hover{color:var(--amber);border-bottom-color:rgba(242,192,120,.6)}
+  .wrap-panel{margin-top:26px;animation:rise .9s ease-out forwards}
+  .wrap-panel[hidden]{display:none}
+  .wrap-head{
+    font-size:clamp(.5rem,2.1vw,.62rem);
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:var(--rose);
+    margin-bottom:16px;
+  }
+  .wrap-list{list-style:none;display:grid;gap:8px}
+  .wrap-list li{
+    font-size:clamp(.5rem,2.1vw,.62rem);
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .wrap-list li.final{color:var(--amber)}
+  .wrap-list .og{
+    display:block;
+    margin-top:3px;
+    letter-spacing:.14em;
+    color:var(--rose);
+    opacity:.8;
+  }
+  body.reunited .wrap-toggle{animation:rise 1.4s ease-out 2.7s forwards}
+
   body.reunited .welcome{animation:rise 1.6s ease-out .5s forwards}
   body.reunited .hug{animation:rise 1.6s ease-out 1.6s forwards}
   @keyframes rise{
@@ -273,6 +316,16 @@
     <div class="arrival" id="arrival" aria-live="polite">
       <div class="welcome">Welcome home &lt;3</div>
       <div class="hug">Anhelo estar en tus brazos and in our PJs together 🫶🏼</div>
+      <button class="wrap-toggle" id="wrapToggle" aria-expanded="false" aria-controls="wrapPanel">click here for your until-we-meet 2026 wrapped</button>
+      <div class="wrap-panel" id="wrapPanel" hidden>
+        <div class="wrap-head">✶ Four reunions counted down ✶</div>
+        <ul class="wrap-list">
+          <li>· Fri, June 19 · 12:08 AM ·<span class="og">the OG build</span></li>
+          <li>· Mon, Aug 24 · 6:35 PM ·</li>
+          <li>· Mon, Sept 28 · 5:09 AM ·</li>
+          <li class="final">✶ Wed, Dec 30 · 6:39 PM ✶</li>
+        </ul>
+      </div>
     </div>
 
     <div class="clock" id="clock" role="timer" aria-live="polite">
@@ -320,6 +373,20 @@
   }
   tick();
   setInterval(tick, 1000);
+
+  // The 2026 wrap, revealed on click
+  const wrapToggle = document.getElementById('wrapToggle');
+  if(wrapToggle){
+    wrapToggle.addEventListener('click', function(){
+      const panel = document.getElementById('wrapPanel');
+      const isOpen = !panel.hidden;
+      panel.hidden = isOpen;
+      wrapToggle.setAttribute('aria-expanded', String(!isOpen));
+      wrapToggle.textContent = isOpen
+        ? 'click here for your until-we-meet 2026 wrapped'
+        : 'hide the wrapped';
+    });
+  }
 
   // Ambient starfield
   const canvas = document.getElementById('stars');
